@@ -1,0 +1,6 @@
+Artist Name,Birthplace,Latitude,Longitude,Wikipedia Page,Coordinates From,Match Quality,Scrape Status
+Drake,"Toronto, Ontario, Canada",43.6525,-79.38167,https://en.wikipedia.org/wiki/Drake_singer,"https://en.wikipedia.org/wiki/Toronto,_Ontario,_Canada",strong,ok
+Taylor Swift,"West Reading, Pennsylvania, US",40.33417,-75.94667,https://en.wikipedia.org/wiki/Taylor_Swift,"https://en.wikipedia.org/wiki/West_Reading,_Pennsylvania",strong,ok
+Bad Bunny,"Bayamón, Puerto Rico",18.38,-66.16333,https://en.wikipedia.org/wiki/Bad_Bunny,"https://en.wikipedia.org/wiki/Bayam%C3%B3n,_Puerto_Rico",strong,ok
+The Weeknd,"Metropolitan Toronto, Ontario, Canada",43.7072,-79.3805,https://en.wikipedia.org/wiki/The_Weeknd,https://en.wikipedia.org/wiki/Metropolitan_Toronto,strong,ok
+Justin Bieber,"London, Ontario, Canada",42.985,-81.24528,https://en.wikipedia.org/wiki/Justin_Bieber,"https://en.wikipedia.org/wiki/London,_Ontario,_Canada",strong,ok
