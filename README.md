@@ -1,116 +1,48 @@
 # What Makes a Music Artist Successful?
 
-Group project for Programming for Data Science 2026/2027, NOVA IMS, Bachelor's in Data Science, Group [05].
+Group project for Programming for Data Science (NOVA IMS, 2026/2027) · Group 13
 
-This project analyses the all-time streaming data of 500 of the world's most-streamed music artists to understand which factors are associated with their success. It covers data cleaning and analysis, web scraping of each artist's birthplace from Wikipedia, interactive world maps of streams, and [one sentence on the 4.3 idea].
+**Group members:** José Jesus (20251389), Lara Barradas (20251397), Lara Manso (20251364), Zahra Ahamed (20251382)
 
-## Group members
+## About the project
 
-| Name | Student number |
-|---|---|
-| José Jesus | 20251389 |
-| Lara Barradas | 20251397 |
-| Lara Manso | 20251364 |
-| Zahra Ahamed | 20251382 |
+This project analyses a dataset of the 500 most-streamed artists on a music streaming platform to find what their success is associated with. The dataset is cleaned and explored, each artist's birthplace and its coordinates are scraped from Wikipedia (starting from the Main Page) to build interactive maps, and the artists are compared in an interactive "Battle of the Stars".
 
-## Project structure
+## Notebooks
 
-The work was divided into parts, each developed in its own notebook and later merged into the final notebook.
+The notebooks must be run in this order, because each one uses a file created by a previous one.
 
-| Part | Notebook | Content |
-|---|---|---|
-| 2.1–2.3 Data wrangling | `A_wrangling.ipynb` | Data quality and cleaning (Q1), basic exploratory analysis (Q2), data update analysis (Q3) |
-| 2.4–2.5 Analysis | `B_analysis.ipynb` | Career length and collaborations (Q4), additional insights (Q5) |
-| 3.1 Web scraping | `C_scraping.ipynb` | Birthplace or origin of each artist and its coordinates, scraped from Wikipedia starting from the Main Page |
-| 3.2 Interactive maps | `D_maps.ipynb` | World map with one marker per artist (sized by total streams) and density map of streams by birthplace |
-| 4. Data Science in Action | `E_datascience.ipynb` | [short description of the 4.3 idea] |
-| Final notebook | `Group05_PDS_2627.ipynb` | All parts merged, run from start to finish |
+| Notebook | Sections | Reads | Creates |
+|---|---|---|---|
+| Group13_PDS_2627_1_Data_Wrangling.ipynb | 1. Introduction · 2.1 Data cleaning (Q1) · 2.2 Exploratory analysis (Q2) · 2.3 Data updates (Q3) | artist_streams.csv | artist_streams_cleaned.csv |
+| Group13_PDS_2627_2_Analysis.ipynb | 2.4 Career length and collaborations (Q4) · 2.5 Additional insights (Q5) | artist_streams_cleaned.csv | – |
+| Group13_PDS_2627_3_Web_Scraping.ipynb | 3.1 Web scraping of birthplaces and coordinates | artist_streams_cleaned.csv | artist_streams_with_locations.csv |
+| Group13_PDS_2627_4_Maps_and_DSA.ipynb | 3.2 Interactive maps · 4. Battle of the Stars · 5. Conclusions | artist_streams_with_locations.csv | – |
 
-## Data flow
-
-```
-artist_streams.csv                       original dataset (provided by the course)
-        │
-        ▼  2.1 Data cleaning
-artist_streams_cleaned.csv               one row per artist, cleaned
-        │
-        ├──▶ 2.2–2.5 Analysis (Q2–Q5)
-        │
-        ▼  3.1 Web scraping (Wikipedia)
-artist_streams_with_locations.csv        cleaned data + birthplace and coordinates
-        │
-        ▼
-3.2 Interactive maps  ──▶  4. Data Science in Action
-```
-
-## Datasets
+## Data files
 
 | File | Description |
 |---|---|
-| `artist_streams.csv` | Original dataset: 511 rows, including 10 duplicates and 1 empty row |
-| `artist_streams_cleaned.csv` | Cleaned dataset: 500 artists, one row each |
-| `artist_streams_with_locations.csv` | Cleaned dataset with the scraped columns below |
-| `scrape_progress.csv` | Saved results of the scraping, so the notebook can be rerun without scraping Wikipedia again |
-
-Columns added by the web scraping:
-
-| Column | Meaning |
-|---|---|
-| `Birthplace` | Birthplace (solo artists) or origin (groups), as written in the Wikipedia infobox |
-| `Latitude`, `Longitude` | Coordinates of that place, in decimal degrees |
-| `Wikipedia Page` | Article used for the artist |
-| `Coordinates From` | Page that provided the coordinates |
-| `Match Quality` | `strong` (page name equals the artist's name) or `weak` (one name contains the other) |
-| `Scrape Status` | `ok`, `no_article`, `no_birthplace` or `no_coordinates` |
+| artist_streams.csv | Original dataset (511 rows) |
+| artist_streams_cleaned.csv | Cleaned dataset (500 artists) |
+| artist_streams_with_locations.csv | Cleaned dataset with the scraped birthplace, coordinates and scraping status of each artist |
+| scrape_progress.csv | Saved scraping results; notebook 3 resumes from this file instead of scraping again |
+| scrape_test.csv | Results of the scraping test on 5 artists |
 
 ## How to run
 
-1. Clone the repository, or download it as a ZIP (green **Code** button → **Download ZIP**).
-2. Install the packages:
+1. Install the packages: `pip install pandas matplotlib seaborn plotly ipywidgets requests beautifulsoup4 selenium`
+2. Keep all files in the same folder and run the notebooks in the order above.
+3. Notebook 3 needs an internet connection to open the Wikipedia Main Page. The Selenium check needs Google Chrome; if it is not available, the cell prints a message and the notebook continues. To scrape everything again, delete `scrape_progress.csv` (this takes a long time).
 
-   ```
-   pip install pandas numpy matplotlib seaborn plotly requests beautifulsoup4 selenium
-   ```
-
-3. Open `GroupXX_PDS_2627.ipynb` and run all cells from top to bottom (Restart & Run All). All CSV files must be in the same folder as the notebook.
-
-Notes:
-- The web scraping section needs an internet connection. Because `scrape_progress.csv` is included, it does not scrape Wikipedia again: it only reads the saved results. Without that file, scraping all 500 artists takes about one hour.
-- One cell uses Selenium to open the Wikipedia Main Page in Google Chrome, so Chrome must be installed. If it is not, the cell prints a message and the rest of the notebook still runs.
-- The scraping was run on 10 November 2026. Wikipedia pages change over time, so a new run may give slightly different results.
-
-## Package versions
-
-| Package | Version |
-|---|---|
-| Python | 3.13.15 |
-| pandas | 3.0.6 |
-| numpy | [version] |
-| matplotlib | [version] |
-| seaborn | [version] |
-| plotly | [version] |
-| requests | 2.34.2 |
-| beautifulsoup4 | 4.15.0 |
-| selenium | 4.47.0 |
-
-The notebook also prints the version of every package it uses.
+The scraping was run on 10 November 2026. Since Wikipedia pages change over time, scraping again on another date may give slightly different results.
 
 ## Main results
 
-- **Data quality:** 10 duplicated rows and 1 empty row were removed, leaving 500 artists. Missing stream values were filled using the relationships between the stream columns.
-- **The dataset:** 102 pop artists; Hip-Hop is the most common genre (115 artists), the United States the most common country (265 artists), and English, Spanish and Portuguese the most common languages.
-- **Updates:** the most recent update was on 1 July 2026 and the oldest on 1 July 2025. 10 artists have stream counts last updated before the end of 2025.
-- **Career length and collaborations:** [main conclusions of Q4].
-- **Additional insights:** [the three insights of Q5].
-- **Web scraping:** the birthplace or origin and its coordinates were obtained for 454 of the 500 artists (90.8%). Weak matches and differences from the dataset's country were reviewed by hand.
-- **Interactive maps:** [main conclusions of the maps].
-- **Data Science in Action:** [main conclusion of 4.3].
+- Birthplace and coordinates found for 454 of the 500 artists (90.8%), with every uncertain match checked by hand.
+- Drake, Taylor Swift and Bad Bunny are far ahead in total streams; Bad Bunny leads in streams per career year.
+- Artists who balance solo and collaborative work, debuted in the streaming era and work in genres with a global audience (Hip-Hop, EDM, R&B, Reggaeton) tend to have more streams.
 
-## Data sources
+## Package versions
 
-- **Artist streaming data:** provided by the course (`artist_streams.csv`).
-- **Birthplaces and coordinates:** [Wikipedia](https://en.wikipedia.org/wiki/Main_Page), scraped with `requests` and `BeautifulSoup`, starting from the Main Page. The scraper identifies itself with a User-Agent and pauses between requests, following Wikipedia's usage guidelines.
-
-## Workflow
-
-Each part was developed on its own branch and merged into `main` through a pull request, so `main` always contains working versions.
+Python 3.13.15 · pandas 3.0.6 · matplotlib 3.11.2 · seaborn 0.13.2 · plotly 7.1.0 · ipywidgets 8.1.9 · requests 2.34.2 · beautifulsoup4 4.15.0 · selenium 4.47.0
