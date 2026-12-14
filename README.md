@@ -42,6 +42,7 @@ The scraping was run on 10 November 2026. Since Wikipedia pages change over time
 - Birthplace and coordinates found for 454 of the 500 artists (90.8%), with every uncertain match checked by hand.
 - Drake, Taylor Swift and Bad Bunny are far ahead in total streams; Bad Bunny leads in streams per career year.
 - Artists who balance solo and collaborative work, debuted in the streaming era and work in genres with a global audience (Hip-Hop, EDM, R&B, Reggaeton) tend to have more streams.
+- A Career Score (popularity, momentum, guest reach and longevity) and a similar-artist recommender complete the Battle of the Stars.
 
 ## Package versions
 
